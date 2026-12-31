@@ -4,54 +4,155 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Life Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <div class="container">
-    <!-- Header: Jam & Greeting -->
+
+    <!-- Header: Jam, Greeting, Daily Focus, Mood -->
     <header class="card greeting-card">
-      <h1 id="clock">00:00:00</h1>
-      <p id="date-str">Senin, 1 Januari 2026</p>
-      <h2 id="greeting-text">Selamat Pagi</h2>
-      <input type="text" id="user-name-input" placeholder="Masukkan namamu..." />
+      <div class="greeting-top">
+        <div class="clock-block">
+          <span id="clock">00:00:00</span>
+          <span id="date-str">Senin, 1 Januari 2026</span>
+        </div>
+        <div class="name-block">
+          <label for="user-name-input">Halo,</label>
+          <input type="text" id="user-name-input" placeholder="namamu..." />
+        </div>
+      </div>
+
+      <p id="greeting-text" class="greeting-text">Selamat Pagi 👋</p>
+
+      <!-- Daily Focus -->
+      <div class="daily-focus">
+        <label for="daily-focus-input">🎯 Main Goal Hari Ini</label>
+        <input type="text" id="daily-focus-input" placeholder="Tulis satu hal paling penting yang ingin kamu selesaikan hari ini..." />
+      </div>
+
+      <!-- Mood Tracker -->
+      <div class="mood-tracker">
+        <span class="mood-label">Mood kamu sekarang?</span>
+        <div class="mood-options" id="mood-options">
+          <button class="mood-btn" data-mood="😊" title="Semangat">😊</button>
+          <button class="mood-btn" data-mood="😐" title="Biasa aja">😐</button>
+          <button class="mood-btn" data-mood="😴" title="Ngantuk">😴</button>
+          <button class="mood-btn" data-mood="😤" title="Stres">😤</button>
+          <button class="mood-btn" data-mood="🥰" title="Happy banget">🥰</button>
+          <button class="mood-btn" data-mood="😔" title="Sedih">😔</button>
+        </div>
+      </div>
     </header>
 
-    <!-- Main Content -->
+    <!-- Main Grid -->
     <main class="grid-layout">
-      <!-- Focus Timer -->
-      <section class="card">
-        <h3>Focus Timer</h3>
-        <div id="timer-display" class="timer">25:00</div>
+
+      <!-- Focus Timer (Pomodoro) -->
+      <section class="card timer-card">
+        <div class="card-header">
+          <h3>⏱ Focus Timer</h3>
+          <div class="timer-mode-toggle">
+            <button class="mode-btn active" id="btn-mode-focus" data-mode="focus">Focus</button>
+            <button class="mode-btn" id="btn-mode-break" data-mode="break">Break</button>
+          </div>
+        </div>
+
+        <!-- Circular Progress Ring -->
+        <div class="ring-wrapper">
+          <svg class="progress-ring" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle class="ring-track" cx="100" cy="100" r="88" />
+            <circle class="ring-progress" id="ring-progress" cx="100" cy="100" r="88" />
+          </svg>
+          <div class="timer-center">
+            <div id="timer-display" class="timer">25:00</div>
+            <div id="timer-mode-label" class="timer-mode-label">Focus</div>
+          </div>
+        </div>
+
+        <div class="session-count">
+          <span>🍅 Sesi selesai hari ini: <strong id="session-count">0</strong></span>
+        </div>
+
         <div class="button-group">
-          <button id="btn-start">Start</button>
-          <button id="btn-stop">Stop</button>
-          <button id="btn-reset">Reset</button>
+          <button id="btn-start" class="btn-primary">▶ Start</button>
+          <button id="btn-stop" class="btn-secondary">⏸ Pause</button>
+          <button id="btn-reset" class="btn-ghost">↺ Reset</button>
         </div>
       </section>
 
       <!-- To-Do List -->
-      <section class="card">
-        <h3>To-Do List</h3>
+      <section class="card todo-card">
+        <div class="card-header">
+          <h3>✅ To-Do List</h3>
+          <span id="todo-count-badge" class="badge">0 tugas</span>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="category-filter" id="category-filter">
+          <button class="filter-btn active" data-filter="all">Semua</button>
+          <button class="filter-btn" data-filter="Kuliah">🎓 Kuliah</button>
+          <button class="filter-btn" data-filter="WRI">✍️ WRI</button>
+          <button class="filter-btn" data-filter="Personal">🌱 Personal</button>
+          <button class="filter-btn" data-filter="UI/UX">🎨 UI/UX</button>
+        </div>
+
         <form id="todo-form">
-          <input type="text" id="todo-input" placeholder="Tambah tugas baru..." required />
-          <button type="submit">Tambah</button>
+          <div class="todo-input-row">
+            <input type="text" id="todo-input" placeholder="Tambah tugas baru..." required />
+            <select id="todo-category">
+              <option value="Personal">🌱 Personal</option>
+              <option value="Kuliah">🎓 Kuliah</option>
+              <option value="WRI">✍️ WRI</option>
+              <option value="UI/UX">🎨 UI/UX</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary btn-full">+ Tambah Tugas</button>
         </form>
+
         <ul id="todo-list"></ul>
       </section>
 
       <!-- Quick Links -->
-      <section class="card">
-        <h3>Quick Links</h3>
+      <section class="card links-card">
+        <div class="card-header">
+          <h3>🔗 Quick Links</h3>
+        </div>
         <div class="links-grid">
-          <a href="https://google.com" target="_blank"><button>Google</button></a>
-          <a href="https://github.com" target="_blank"><button>GitHub</button></a>
-          <a href="https://youtube.com" target="_blank"><button>YouTube</button></a>
+          <a href="https://google.com" target="_blank" class="link-btn">
+            <span class="link-icon">🔍</span>
+            <span>Google</span>
+          </a>
+          <a href="https://github.com" target="_blank" class="link-btn">
+            <span class="link-icon">🐙</span>
+            <span>GitHub</span>
+          </a>
+          <a href="https://youtube.com" target="_blank" class="link-btn">
+            <span class="link-icon">▶️</span>
+            <span>YouTube</span>
+          </a>
+          <a href="https://classroom.google.com" target="_blank" class="link-btn">
+            <span class="link-icon">📚</span>
+            <span>Classroom</span>
+          </a>
+          <a href="https://figma.com" target="_blank" class="link-btn">
+            <span class="link-icon">🎨</span>
+            <span>Figma</span>
+          </a>
+          <a href="https://notion.so" target="_blank" class="link-btn">
+            <span class="link-icon">📝</span>
+            <span>Notion</span>
+          </a>
         </div>
       </section>
+
     </main>
 
-    <!-- Theme Toggle -->
-    <button id="btn-theme" class="theme-toggle">🌙 Mode Gelap</button>
+    <!-- Theme Toggle (fixed) -->
+    <button id="btn-theme" class="theme-toggle">🌙</button>
+
   </div>
 
   <script src="js/script.js"></script>
