@@ -464,24 +464,16 @@ select {
   border-color: var(--text-main);
 }
 
-.todo-input-row {
+/* Form tambah tugas — input full-width, tombol di bawahnya */
+#todo-form {
   display: flex;
+  flex-direction: column;
   gap: 8px;
-  align-items: stretch;
+  margin-bottom: 4px;
+}
+
+#todo-form input[type="text"] {
   width: 100%;
-  overflow: hidden;
-}
-
-.todo-input-row input {
-  flex: 1 1 0;
-  min-width: 0;        /* izinkan input menyusut di bawah content-size */
-  width: 0;            /* reset width agar flex-basis 0 benar-benar aktif */
-}
-
-.todo-input-row select {
-  flex: 0 0 auto;      /* jangan tumbuh, jangan susut */
-  width: auto;         /* override rule global width: 100% */
-  max-width: 140px;    /* batas agar tidak overflow pada layar sempit */
 }
 
 #todo-list {

@@ -222,9 +222,10 @@ function renderTodos() {
 document.getElementById('todo-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const input = document.getElementById('todo-input');
-  const catSel = document.getElementById('todo-category');
   const text  = input.value.trim();
-  const cat   = catSel.value;
+
+  // Kategori otomatis dari filter aktif; fallback ke "Personal" jika filter "Semua"
+  const cat = (activeFilter === 'all') ? 'Personal' : activeFilter;
 
   if (!text) return;
 
